@@ -2,9 +2,9 @@
 <html lang="tr">
 <head>
 <meta charset="utf-8">
-<meta name="robots" content="noindex"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>İş Elbisesi Sitesi Örneği</title>
-<meta name="description" content="İş elbisesi ve iş güvenliği firmaları için örnek web sitesi tasarımı – GFM Medya">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Firmanız – İş Elbiseleri ve İş Güvenliği Ekipmanları</title>
+<meta name="robots" content="noindex"><meta name="description" content="İş elbisesi ve iş güvenliği firmaları için örnek web sitesi tasarımı – GFM Medya">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
@@ -116,7 +116,37 @@ footer h4{color:#fff;margin-bottom:10px}footer a{display:block;margin:4px 0}
  .kat{grid-template-columns:repeat(2,1fr)}.urunler{grid-template-columns:repeat(2,1fr)}
  .adimlar{grid-template-columns:1fr 1fr}.sektor{grid-template-columns:repeat(3,1fr)}
  form{grid-template-columns:1fr}footer .kap{grid-template-columns:1fr 1fr}
+ .md .ic{grid-template-columns:1fr}.serp{grid-template-columns:1fr}
 }
+.urun .g{cursor:pointer}.urun h3{cursor:pointer}
+.ozet{font-size:13px;color:var(--gri);display:flex;flex-wrap:wrap;gap:6px}
+.ozet span{background:var(--acik);color:var(--mavi2);border-radius:20px;padding:3px 9px;font-weight:600;font-size:12px}
+.katmetin{max-width:900px;margin:26px auto 0;color:var(--gri);font-size:15px;background:#fff;border:1px solid #e6eaf0;border-radius:14px;padding:18px 22px}
+.katmetin h3{color:var(--koyu);font-size:18px;margin-bottom:6px}
+.md{position:fixed;inset:0;background:#0b1626cc;z-index:50;display:none;align-items:center;justify-content:center;padding:20px}
+.md.ac{display:flex}
+.md .ic{background:#fff;border-radius:20px;max-width:980px;width:100%;max-height:92vh;overflow:auto;display:grid;grid-template-columns:.9fr 1.1fr;position:relative}
+.md .gor{background:#fff center 30%/contain no-repeat;min-height:420px;border-right:1px solid #e6eaf0}
+.md .yz{padding:28px}
+.md .kapat{position:absolute;top:12px;right:14px;border:0;background:var(--zemin);width:40px;height:40px;border-radius:50%;font-size:20px;cursor:pointer}
+.md h2{font-size:26px;line-height:1.2;margin:6px 0 10px}
+.ytab{width:100%;border-collapse:collapse;margin:14px 0;font-size:14.5px}
+.ytab td{padding:9px 10px;border-bottom:1px solid #eef1f5;vertical-align:top}
+.ytab td:first-child{color:var(--gri);width:42%;font-weight:600}
+.orn{font-size:12px;color:#a06a00;background:#fff6dd;border-radius:8px;padding:6px 10px;display:inline-block}
+.kz{list-style:none;display:grid;gap:7px;margin:12px 0}.kz li:before{content:"✓ ";color:var(--mavi);font-weight:800}
+.sss details{background:#fff;border:1px solid #e6eaf0;border-radius:12px;padding:16px 20px;margin-bottom:10px}
+.sss summary{font-weight:700;cursor:pointer}.sss p{color:var(--gri);margin-top:8px}
+.serp{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.serp div{background:#fff;border:1px solid #e6eaf0;border-radius:14px;padding:18px;font-family:Arial,sans-serif}
+.serp .u{font-size:12.5px;color:#202124}.serp .t{color:#1a0dab;font-size:18px;margin:4px 0;line-height:1.3}.serp .d{color:#4d5156;font-size:13.5px}
+.serp .y{font-size:12px;color:var(--gri);margin-top:10px;font-family:Inter,sans-serif}
+.seolist{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:22px}
+.seolist div{background:var(--acik);border-radius:12px;padding:14px;font-size:14px;color:var(--mavi2)}
+.seolist b{display:block;color:var(--koyu);margin-bottom:4px}
+@media(max-width:900px){.seolist{grid-template-columns:1fr 1fr}}
+body{overflow-x:clip}*{min-width:0}
+@media(max-width:480px){.guven .kap,.urunler,.adimlar,.seolist,.mock{grid-template-columns:1fr}.sektor{grid-template-columns:1fr 1fr}.kat{grid-template-columns:1fr 1fr}.hero h1{font-size:30px}.baslik h2,.teklif h2{font-size:27px}section{padding:52px 0}.md{padding:8px}.md .gor{min-height:260px}.urun .alt{flex-wrap:wrap}}
 </style>
 </head>
 <body>
@@ -124,7 +154,7 @@ footer h4{color:#fff;margin-bottom:10px}footer a{display:block;margin:4px 0}
 <div class="ustbar"><div class="kap"><span>Yılların tecrübesiyle iş güvenliği sektöründe · Mağaza ve üretim</span><span>📞 0216 000 00 00 · ✉ info@firmaniz.com.tr</span></div></div>
 <header><div class="kap">
  <a href="#"><span style="font-weight:800;font-size:24px;letter-spacing:-.5px;color:var(--mavi2)">FİRMA<span style="color:var(--sari);background:var(--koyu);padding:2px 8px;border-radius:6px;margin-left:4px">NIZ</span></span></a>
- <nav id="nav"><a href="#urunler">Ürünler</a><a href="#nasil">Kurumsal Sipariş</a><a href="#logo">Logo Baskı & Nakış</a><a href="#sektor">Sektörler</a><a href="#iletisim">İletişim</a></nav>
+ <nav id="nav"><a href="#urunler">Ürünler</a><a href="#nasil">Kurumsal Sipariş</a><a href="#logo">Logo Baskı & Nakış</a><a href="#sss">SSS</a><a href="#iletisim">İletişim</a></nav>
  <a class="btn sari" href="#teklif">Toplu Teklif Al</a>
  <button class="menu-ac" onclick="document.getElementById('nav').classList.toggle('acik')" aria-label="Menü">☰</button>
 </div></header>
@@ -155,6 +185,7 @@ footer h4{color:#fff;margin-bottom:10px}footer a{display:block;margin:4px 0}
  <div class="baslik"><h2>Ürünlerimiz</h2><p>Beğendiğiniz ürünleri teklif listenize ekleyin — fiyatı adedinize göre hesaplayıp gönderelim</p></div>
  <div class="filtre" id="filtre"></div>
  <div class="urunler" id="liste"></div>
+ <div class="katmetin" id="katmetin"></div>
 </div></section>
 
 <section id="nasil" class="nasil"><div class="kap">
@@ -179,6 +210,26 @@ footer h4{color:#fff;margin-bottom:10px}footer a{display:block;margin:4px 0}
 <section id="sektor" style="background:var(--zemin)"><div class="kap">
  <div class="baslik"><h2>Hangi sektöre hizmet veriyoruz?</h2></div>
  <div class="sektor"><div><em>🏗️</em>İnşaat & Şantiye</div><div><em>🏭</em>Fabrika & Üretim</div><div><em>🍳</em>Restoran & Mutfak</div><div><em>🏥</em>Sağlık & Laboratuvar</div><div><em>🚚</em>Lojistik & Depo</div><div><em>🧹</em>Temizlik & Hizmet</div></div>
+</div></section>
+
+<section id="sss" class="sss"><div class="kap" style="max-width:900px">
+ <div class="baslik"><h2>Sık sorulan sorular</h2><p>Kurumsal alımlarda en çok merak edilenler · <span class="orn">örnek içerik</span></p></div>
+ <div id="sssListe"></div>
+</div></section>
+
+<section id="seo" style="background:var(--zemin)"><div class="kap">
+ <div class="baslik"><h2>Google'da böyle görüneceksiniz</h2><p>Her sayfa için arama sonucuna özel başlık ve açıklama · <span class="orn">SEO çalışması örneği</span></p></div>
+ <div class="serp">
+  <div><span class="u">firmaniz.com.tr</span><div class="t">İş Elbiseleri ve İş Güvenliği Ekipmanları | Firmanız – İstanbul</div><div class="d">Yılların tecrübesiyle iş elbisesi. İkaz yeleği, iş pantolonu, önlük ve iş ayakkabısında toptan fiyat, logo baskı/nakış ve 24 saatte teklif.</div><div class="y">Hedef: "iş elbiseleri istanbul", "iş kıyafeti toptan"</div></div>
+  <div><span class="u">firmaniz.com.tr › ikaz-yelekleri</span><div class="t">Reflektörlü İkaz Yeleği Toptan – Logo Baskılı | Firmanız</div><div class="d">EN ISO 20471 uyumlu mühendis ve işçi tipi ikaz yelekleri. Sarı ve turuncu, S–4XL beden, firmanıza özel logo baskı. Hemen teklif alın.</div><div class="y">Hedef: "ikaz yeleği toptan", "logolu ikaz yeleği"</div></div>
+  <div><span class="u">firmaniz.com.tr › is-pantolonlari</span><div class="t">İş Pantolonu Modelleri – Kışlık, Yazlık, Gabardin | Firmanız</div><div class="d">Çok cepli, dayanıklı gabardin iş pantolonları. 38–60 beden, lacivert, gri ve haki renk seçenekleri, kurumsal alımlarda özel fiyat.</div><div class="y">Hedef: "iş pantolonu", "kışlık iş pantolonu"</div></div>
+ </div>
+ <div class="seolist">
+  <div><b>Teknik SEO</b>SSL, https yönlendirme, site haritası, hız (LCP &lt; 2,5 sn), mobil uyum</div>
+  <div><b>Yapısal veri</b>Ürün, SSS, işletme ve içerik haritası (breadcrumb) işaretlemesi</div>
+  <div><b>Yerel SEO</b>Google İşletme Profili, harita, ilçe ve şehir aramaları, yorumlar</div>
+  <div><b>İçerik</b>Kategori metinleri, ürün özellik tabloları, SSS ve rehber yazıları</div>
+ </div>
 </div></section>
 
 <section id="teklif" class="teklif"><div class="kap">
@@ -227,6 +278,7 @@ footer h4{color:#fff;margin-bottom:10px}footer a{display:block;margin:4px 0}
 
 <div id="waNot" style="display:none;position:fixed;right:20px;bottom:92px;background:#fff;border-radius:12px;padding:12px 16px;box-shadow:0 10px 25px #0003;z-index:31;font-weight:600">Örnek: burada firmanın WhatsApp sohbeti açılır.</div><a class="wa-sabit" href="#" onclick="document.getElementById('waNot').style.display='block';return false" aria-label="WhatsApp">💬</a>
 <a class="sepet-sabit" id="sepetSabit" href="#teklif">Teklif listesi (<span id="adet">0</span>)</a>
+<div class="md" id="md" onclick="if(event.target===this)kapat()"><div class="ic"><button class="kapat" onclick="kapat()" aria-label="Kapat">×</button><div class="gor" id="mdGor"></div><div class="yz" id="mdYz"></div></div></div>
 
 <script>
 const U=[
@@ -264,8 +316,41 @@ document.getElementById('kat').innerHTML=KAT.map(k=>{const u=U.find(x=>x.k===k);
 function filt(k){filtre=k;ciz()}
 function ciz(){
  document.getElementById('filtre').innerHTML=['Tümü',...KAT].map(k=>`<button class="${k===filtre?'aktif':''}" onclick="filt('${k}')">${k}</button>`).join('');
- document.getElementById('liste').innerHTML=U.map((u,n)=>({u,n})).filter(x=>filtre==='Tümü'||x.u.k===filtre).map(({u,n})=>`<div class="urun"><div class="g" style="background-image:url(${u.i})">${u.r?`<span class="rozet">${u.r}</span>`:''}</div><div class="i"><span class="k">${u.k}</span><h3>${u.a}</h3><span class="f">Toptan fiyat için teklif alın · Logo uygulanabilir</span><div class="alt"><button class="btn ${sec[n]?'mavi':'sari'}" onclick="ekle(${n})">${sec[n]?'✓ Listede':'Teklife Ekle'}</button></div></div></div>`).join('');
+ document.getElementById('liste').innerHTML=U.map((u,n)=>({u,n})).filter(x=>filtre==='Tümü'||x.u.k===filtre).map(({u,n})=>{const o=oz(u);return `<div class="urun"><div class="g" style="background-image:url(${u.i})" onclick="detay(${n})">${u.r?`<span class="rozet">${u.r}</span>`:''}</div><div class="i"><span class="k">${u.k}</span><h3 onclick="detay(${n})">${u.a}</h3><div class="ozet">${o.cip.map(c=>`<span>${c}</span>`).join('')}</div><div class="alt"><button class="btn cerceve" style="border-color:var(--mavi);color:var(--mavi)" onclick="detay(${n})">Detay</button><button class="btn ${sec[n]?'mavi':'sari'}" onclick="ekle(${n})">${sec[n]?'✓ Listede':'Teklife Ekle'}</button></div></div></div>`}).join('');
+ const km=KM[filtre]||KM['Tümü']; document.getElementById('katmetin').innerHTML=`<h3>${km[0]}</h3><p>${km[1]}</p>`;
 }
+/* ÖRNEK ürün özellikleri — gerçek değerler firmadan alınacak */
+const ORT={baski:'Ön göğüs (10×8 cm) ve sırt (30×20 cm) · nakış veya baskı',moq:'Baskısız: adetten · Logolu: 10 adet ve üzeri',teslim:'Stoktan 1–3 iş günü · Logolu 7–10 iş günü'};
+function oz(u){const a=u.a;
+ if(u.k==='İkaz Yelekleri'&&/Polar/.test(a)) return {cip:['Polar astar','S–3XL','Kışlık'],ac:'Soğuk havada sıcak tutan, rüzgâr kesen mikro kumaş yelek; içi polar astarlıdır. Saha ve depo çalışanları için idealdir.',t:[['Kumaş','Mikro polyester dış yüzey, polar astar (örnek)'],['Beden','S – 3XL'],['Renk','Lacivert'],['Cep','2 yan cep + 1 iç cep, fermuarlı'],['Yıkama','30 °C']],kz:['Rüzgâr kesen dış kumaş','Hafif ve sıcak tutan polar','Logo nakışına uygun']};
+ if(u.k==='İkaz Yelekleri'){const muh=/Mühendis/.test(a), renk=/Turuncu/.test(a)?'Turuncu':'Floresan sarı'; return {cip:['EN ISO 20471',renk,'S–4XL'],ac:(muh?'Kalem, telsiz ve kimlik kartı cepleriyle şantiye şefi ve mühendisler için tasarlanmış ':'Hafif ve nefes alan, gündüz ve gece görünürlük sağlayan ')+'reflektörlü ikaz yeleği. 5 cm gri reflektör bantlar gece görünürlüğü sağlar'+(/Fileli/.test(a)?'; fileli yapı sayesinde yazın serin tutar.':'.'),t:[['Standart','EN ISO 20471 Sınıf 2 (örnek)'],['Kumaş',(/Fileli/.test(a)?'%100 polyester file, 120 g/m²':'%100 polyester, 120 g/m²')],['Reflektör','5 cm gri yansıtıcı bant'],['Beden','S – 4XL'],['Renk',renk],['Kapanış',muh?'Fermuarlı':'Cırt cırtlı'],['Cep',muh?'4 dış cep + kalem + şeffaf kimlik cebi':'—'],['Yıkama','40 °C, ağartıcı kullanmayın']],kz:['Gece ve gündüz görünürlük','Sırta firma logosu baskısı','Toplu alımda beden karışık sipariş']};}
+ if(u.k==='İş Pantolonları'){const kis=/Kışlık/.test(a),asci=/Aşçı/.test(a),gem=/Gemici/.test(a);return {cip:[asci?'Pamuklu':'Gabardin',asci?'XS–3XL':'38–60',kis?'Kışlık':(/Yazlık/.test(a)?'Yazlık':'4 mevsim')],ac:asci?'Mutfakta gün boyu rahat hareket için lastikli bel, nefes alan pamuklu kumaş'+(/Pötikare/.test(a)?' ve klasik pötikare desen.':'.'):'Dayanıklı gabardin kumaştan, çift dikişli, '+(/Çok Cepli/.test(a)?'yan körüklü çok cepli ':'')+'iş pantolonu. Fabrika, depo ve saha çalışanları için uzun ömürlü kullanım.',t:[['Kumaş',asci?'%100 pamuk, 180 g/m² (örnek)':(kis?'%65 polyester %35 pamuk gabardin, 280 g/m²':'%65 polyester %35 pamuk gabardin, 240 g/m²')],['Beden',asci?'XS – 3XL':'38 – 60'],['Renk',gem?'Haki':(asci?(/Pötikare/.test(a)?'Siyah-beyaz pötikare':'Siyah'):'Lacivert, gri')],['Bel',asci?'Lastikli + bağcıklı':'Kemer köprülü, yan lastikli'],['Cep',/Çok Cepli/.test(a)?'2 yan + 2 körüklü + 2 arka cep':'2 yan + 2 arka cep'],['Yıkama','60 °C']],kz:['Çift dikiş, sağlam ağ','Rengini koruyan kumaş','Paça boyu ayarı yapılabilir']};}
+ if(u.k==='Önlükler'){const alp=/Alpaka/.test(a);return {cip:[alp?'Alpaka':'Pamuk-polyester',/Kadın/.test(a)?'Kadın':'Erkek','XS–3XL'],ac:(/Hakim/.test(a)?'Hakim yaka':(/Kulplu/.test(a)?'Kulplu':'Klasik yaka'))+', '+(alp?'dökümlü ve kolay ütülenen alpaka kumaştan':'beyaz, sık yıkamaya dayanıklı kumaştan')+' önlük. Laboratuvar, eczane, mağaza ve atölyeler için.',t:[['Kumaş',alp?'%65 polyester %35 viskon (alpaka), 200 g/m²':'%65 polyester %35 pamuk, 180 g/m²'],['Kesim',/Kadın/.test(a)?'Kadın kalıp':'Erkek kalıp'],['Yaka',/Hakim/.test(a)?'Hakim yaka':(/Kulplu/.test(a)?'Kulplu yaka':'Klasik (gömlek) yaka')],['Beden','XS – 3XL'],['Renk',alp?'Lacivert, gri, bordo':'Beyaz'],['Cep','2 alt cep + 1 göğüs cebi'],['Yıkama','40 °C']],kz:['Kolay ütü','Göğse kurum logosu nakışı','Kişiye isim nakışı']};}
+ if(/Sweatshirt/.test(a)) return {cip:['3 iplik','S–3XL',/Polo/.test(a)?'Polo yaka':'Bisiklet yaka'],ac:'Yumuşak 3 iplik şardonlu kumaştan, iş yerinde ve sahada gün boyu rahat '+(/Polo/.test(a)?'polo yaka ':'bisiklet yaka ')+'sweatshirt. Kurumsal logo baskısına çok uygundur.',t:[['Kumaş','%50 pamuk %50 polyester, 3 iplik, 320 g/m² (örnek)'],['Beden','S – 3XL'],['Renk','Gri, lacivert, saks'],['Yaka',/Polo/.test(a)?'Polo yaka, düğmeli':'Bisiklet yaka'],['Yıkama','30 °C, ters çevirerek']],kz:['İçi şardonlu, sıcak tutar','Baskı ve nakışa uygun','Çekme yapmaz']};
+ if(/Yağmurluk/.test(a)) return {cip:['%100 su geçirmez','Kapşonlu','S–4XL'],ac:'Dikişleri bantlı, kapşonlu ve %100 su geçirmez yağmurluk. Saha, liman ve inşaat çalışanları için.',t:[['Kumaş','PVC kaplı polyester (örnek)'],['Su geçirmezlik','Dikişler bantlı'],['Beden','S – 4XL'],['Renk','Sarı, lacivert'],['Model','Ceket + pantolon takım']],kz:['Kapşonlu','Fermuar + çıtçıt kapanış','Logo baskısına uygun']};
+ if(/Ayakkabı/.test(a)) return {cip:['S1P','Çelik burun','36–47'],ac:'Çelik burunlu, delinmez tabanlı iş güvenliği ayakkabısı. Kaymaz taban ve nefes alan yüzey.',t:[['Standart','EN ISO 20345 S1P (örnek)'],['Burun','Çelik, 200 J darbe'],['Taban','PU/PU, kaymaz, delinmez ara taban'],['Numara','36 – 47'],['Renk','Gri']],kz:['Antistatik','Yağa dayanıklı taban','Hafif yapı']};
+ if(/Kulaklık/.test(a)) return {cip:['EN 352-1','SNR 30 dB','Ayarlı'],ac:'Gürültülü ortamlarda işitmeyi koruyan, yastıklı ve ayarlı kafa bantlı kulaklık.',t:[['Standart','EN 352-1 (örnek)'],['Ses azaltma','SNR 30 dB'],['Kafa bandı','Ayarlanabilir'],['Ağırlık','~200 g']],kz:['Yumuşak yastıklar','Uzun süre rahat kullanım','Katlanabilir']};
+ if(/Gözlük/.test(a)) return {cip:['EN 166','Polikarbon','UV korumalı'],ac:'Şeffaf polikarbon camlı, darbeye dayanıklı koruyucu gözlük. Hafif ve gözlük üzerine takılabilir.',t:[['Standart','EN 166 (örnek)'],['Cam','Şeffaf polikarbon, buğu önleyici'],['Koruma','UV400, darbe F'],['Ağırlık','~30 g']],kz:['Buğulanmayı önler','Çizilmeye dayanıklı','Yan koruma']};
+ if(/Siperlik/.test(a)) return {cip:['EN 166','Ayarlı','Değişebilir vizör'],ac:'Taşlama, kesme ve kimyasal sıçramalara karşı yüzü koruyan ayarlı baş bantlı siperlik.',t:[['Standart','EN 166 (örnek)'],['Vizör','Şeffaf polikarbon, değiştirilebilir'],['Baş bandı','Cırcırlı ayar'],['Kullanım','Taşlama, kesme, laboratuvar']],kz:['Kask uyumlu','Kalkabilir vizör','Yedek vizör temini']};
+ return {cip:['Kurumsal'],ac:'',t:[],kz:[]};
+}
+const KM={'Tümü':['İş elbiseleri ve iş güvenliği ekipmanları','Firmanız; ikaz yeleği, iş pantolonu, önlük, sweatshirt, yağmurluk, iş ayakkabısı ve kişisel koruyucu ekipmanları firmalara toptan ve logo uygulamalı olarak sunar. Ürünleri teklif listenize ekleyin; adet, beden ve logo bilgisine göre fiyatı 24 saat içinde iletelim.'],
+'İkaz Yelekleri':['Reflektörlü ikaz yeleği modelleri','Şantiye, yol çalışması ve depo gibi alanlarda çalışanın görünür olması yasal bir zorunluluktur. EN ISO 20471 uyumlu sarı ve turuncu ikaz yeleklerimiz mühendis tipi (çok cepli, fermuarlı) ve işçi tipi seçeneklerle sunulur; sırta firma logosu baskısı yapılabilir.'],
+'İş Pantolonları':['Dayanıklı iş pantolonları','Gabardin kumaştan, çift dikişli iş pantolonlarımız kışlık ve yazlık seçenekleriyle fabrika, atölye ve saha için uygundur. Aşçı pantolonları mutfakta rahat hareket için lastikli bel ve pamuklu kumaşla üretilir.'],
+'Önlükler':['Kadın ve erkek iş önlükleri','Alpaka ve beyaz önlük modellerimiz laboratuvar, eczane, mağaza ve atölyelerde kullanılır. Hakim yaka, klasik yaka ve kulplu seçeneklerle; kurum logosu veya kişiye isim nakışıyla sipariş edilebilir.'],
+'Üst Giyim':['Sweatshirt ve yağmurluk','Ekip kimliğini güçlendiren logolu sweatshirtler ve %100 su geçirmez yağmurluklar; personeliniz için dört mevsim çözüm.'],
+'Ayakkabı & Ekipman':['İş ayakkabısı ve kişisel koruyucu donanım','Çelik burunlu iş ayakkabıları, koruyucu gözlük, siperlik ve gürültü önleyici kulaklıklarla çalışanlarınızı başından ayağına koruyun.']};
+const SSS=[['Minimum sipariş adedi var mı?','Baskısız ürünlerde adetten satış yapılır. Logo baskı veya nakışlı siparişlerde 10 adet ve üzeri önerilir (örnek koşul).'],['Logo baskı ve nakış ne kadar sürer?','Logo onayından sonra genellikle 7–10 iş günü içinde teslim edilir; stoktaki baskısız ürünler 1–3 iş günü içinde kargolanır.'],['Beden dağılımını bilmiyorum, ne yapmalıyım?','Size beden tablosu ve gerekirse numune gönderiyoruz; mağazamızda deneme de yapabilirsiniz.'],['İkaz yelekleriniz standartlara uygun mu?','İkaz yeleklerimiz EN ISO 20471 standardına uygun kumaş ve reflektörlerle üretilir (sertifika bilgisi ürün sayfalarında yer alır).'],['Fatura ve ödeme nasıl?','Kurumsal fatura kesilir; havale/EFT ve kredi kartı ile ödeme yapılabilir. Düzenli müşterilerimize cari çalışma imkânı sunulur.']];
+document.getElementById('sssListe').innerHTML=SSS.map(s=>`<details><summary>${s[0]}</summary><p>${s[1]}</p></details>`).join('');
+function detay(n){const u=U[n],o=oz(u);document.getElementById('mdGor').style.backgroundImage=`url(${u.i})`;
+ document.getElementById('mdYz').innerHTML=`<span class="k" style="color:var(--mavi);font-weight:700;font-size:13px">${u.k.toUpperCase()}</span><h2>${u.a}</h2><div class="ozet">${o.cip.map(c=>`<span>${c}</span>`).join('')}</div><p style="margin:12px 0;color:var(--gri)">${o.ac}</p><ul class="kz">${o.kz.map(k=>`<li>${k}</li>`).join('')}</ul><table class="ytab">${o.t.concat([['Logo uygulama',ORT.baski],['Minimum sipariş',ORT.moq],['Teslim',ORT.teslim]]).map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td></tr>`).join('')}</table><div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:12px"><button class="btn sari" onclick="ekle(${n});kapat();location.hash='teklif'">Teklif listesine ekle</button><a class="btn mavi" href="#teklif" onclick="kapat()">Toplu teklif al</a></div><span class="orn">Özellikler örnek veridir; gerçek değerler firmadan alınıp girilecektir.</span>`;
+ document.getElementById('md').classList.add('ac');}
+function kapat(){document.getElementById('md').classList.remove('ac')}
+document.addEventListener('keydown',e=>{if(e.key==='Escape')kapat()});
+/* SEO: ürün listesi + SSS yapısal verisi (Google zengin sonuçlar) */
+(function(){const ld=[{"@context":"https://schema.org","@type":"ItemList","itemListElement":U.map((u,i)=>({"@type":"ListItem","position":i+1,"item":{"@type":"Product","name":u.a,"image":u.i,"category":u.k,"description":oz(u).ac,"brand":{"@type":"Brand","name":document.title.split(' – ')[0]}}}))},
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":SSS.map(s=>({"@type":"Question","name":s[0],"acceptedAnswer":{"@type":"Answer","text":s[1]}}))}];
+ld.forEach(o=>{const s=document.createElement('script');s.type='application/ld+json';s.textContent=JSON.stringify(o);document.head.appendChild(s)});})();
 function ekle(n){ if(sec[n]) delete sec[n]; else sec[n]=10; ciz(); liste(); }
 function liste(){
  const ks=Object.keys(sec); document.getElementById('adet').textContent=ks.length; document.getElementById('sepetSabit').style.display=ks.length?'block':'none';
