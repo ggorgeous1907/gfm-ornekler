@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>İş Elbisesi Sitesi Örneği</title>
+<meta name="description" content="İş elbisesi ve iş güvenliği firmaları için örnek web sitesi tasarımı – GFM Medya">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+:root{--mavi:#1673d1;--mavi2:#0d4f9e;--acik:#e8f2fc;--sari:#ffc107;--koyu:#1d2733;--gri:#5b6675;--zemin:#f5f7fa}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:Inter,system-ui,sans-serif;color:var(--koyu);background:#fff;line-height:1.55}
+a{color:inherit;text-decoration:none}
+.kap{max-width:1200px;margin:0 auto;padding:0 22px}
+.demo{background:var(--koyu);color:#cfd6df;font-size:13px;text-align:center;padding:7px 10px}
+.demo b{color:var(--sari)}
+.ustbar{background:var(--mavi2);color:#dce9f7;font-size:13.5px}
+.ustbar .kap{display:flex;justify-content:space-between;gap:16px;padding-top:7px;padding-bottom:7px;flex-wrap:wrap}
+.ustbar a{color:#fff;font-weight:600}
+header{position:sticky;top:0;background:#fff;z-index:20;box-shadow:0 2px 14px #0000000f}
+header .kap{display:flex;align-items:center;gap:26px;height:78px}
+header img{height:54px}
+nav{display:flex;gap:22px;margin-left:auto;font-weight:600;font-size:15px}
+nav a:hover{color:var(--mavi)}
+.btn{display:inline-flex;align-items:center;gap:8px;border-radius:10px;padding:13px 22px;font-weight:700;font-size:15px;border:0;cursor:pointer;transition:.15s}
+.btn.sari{background:var(--sari);color:#1d1d1d}.btn.sari:hover{filter:brightness(.95)}
+.btn.mavi{background:var(--mavi);color:#fff}.btn.mavi:hover{background:var(--mavi2)}
+.btn.cerceve{border:2px solid #fff;color:#fff;background:transparent}
+.btn.wa{background:#25d366;color:#fff}
+.menu-ac{display:none;margin-left:auto;font-size:28px;background:none;border:0}
+.hero{background:linear-gradient(115deg,var(--mavi2) 0%,var(--mavi) 55%,#3a9bec 100%);color:#fff;position:relative;overflow:hidden}
+.hero:after{content:"";position:absolute;right:-120px;top:-80px;width:520px;height:520px;border-radius:50%;background:#ffffff12}
+.hero .kap{display:grid;grid-template-columns:1.15fr .85fr;gap:40px;align-items:center;padding-top:64px;padding-bottom:64px;position:relative;z-index:1}
+.etiket{display:inline-block;background:#ffffff22;border:1px solid #ffffff44;border-radius:30px;padding:6px 14px;font-size:13.5px;font-weight:600;margin-bottom:18px}
+.hero h1{font-size:48px;line-height:1.1;font-weight:800;letter-spacing:-.5px}
+.hero h1 span{color:var(--sari)}
+.hero p{font-size:18.5px;margin:18px 0 28px;color:#e6f0fb;max-width:560px}
+.hero .btns{display:flex;gap:14px;flex-wrap:wrap}
+.hero-gorsel{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.hero-gorsel div{background:#fff;border-radius:18px;aspect-ratio:3/4;background-size:cover;background-position:center 20%;box-shadow:0 20px 40px #00000033}
+.hero-gorsel div:nth-child(2){transform:translateY(34px)}
+.guven{background:var(--zemin);border-bottom:1px solid #e6eaf0}
+.guven .kap{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;padding-top:26px;padding-bottom:26px}
+.guven div{display:flex;gap:12px;align-items:center;font-size:14.5px;color:var(--gri)}
+.guven b{display:block;color:var(--koyu);font-size:16px}
+.ikon{width:44px;height:44px;border-radius:12px;background:var(--acik);color:var(--mavi);display:grid;place-items:center;font-size:22px;flex:none}
+section{padding:72px 0}
+.baslik{text-align:center;margin-bottom:38px}
+.baslik h2{font-size:34px;font-weight:800;letter-spacing:-.3px}
+.baslik p{color:var(--gri);margin-top:8px;font-size:17px}
+.kat{display:grid;grid-template-columns:repeat(5,1fr);gap:16px}
+.kat a{border-radius:16px;overflow:hidden;background:var(--zemin);border:1px solid #e6eaf0;transition:.15s;cursor:pointer}
+.kat a:hover{transform:translateY(-4px);box-shadow:0 14px 30px #0000001a}
+.kat .g{aspect-ratio:1;background-size:cover;background-position:center 25%}
+.kat .t{padding:12px 14px;font-weight:700}.kat .t small{display:block;color:var(--gri);font-weight:500}
+.filtre{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-bottom:26px}
+.filtre button{border:1px solid #d5dce5;background:#fff;border-radius:30px;padding:8px 16px;font-weight:600;cursor:pointer;font-family:inherit}
+.filtre button.aktif{background:var(--mavi);border-color:var(--mavi);color:#fff}
+.urunler{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.urun{border:1px solid #e6eaf0;border-radius:16px;overflow:hidden;display:flex;flex-direction:column;background:#fff}
+.urun .g{aspect-ratio:4/5;background:#fff center 30%/cover no-repeat;position:relative}
+.urun .rozet{position:absolute;top:10px;left:10px;background:var(--sari);font-size:12px;font-weight:700;padding:4px 9px;border-radius:20px}
+.urun .i{padding:14px 16px 16px;display:flex;flex-direction:column;gap:8px;flex:1}
+.urun .k{font-size:12.5px;color:var(--mavi);font-weight:700;text-transform:uppercase;letter-spacing:.5px}
+.urun h3{font-size:16px;line-height:1.3}
+.urun .f{color:var(--gri);font-size:13.5px}
+.urun .alt{margin-top:auto;display:flex;gap:8px}
+.urun .alt .btn{padding:10px 12px;font-size:14px;flex:1;justify-content:center}
+.nasil{background:var(--zemin)}
+.adimlar{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;counter-reset:a}
+.adim{background:#fff;border-radius:16px;padding:26px;border:1px solid #e6eaf0;position:relative}
+.adim:before{counter-increment:a;content:counter(a);position:absolute;top:-16px;left:22px;width:34px;height:34px;border-radius:50%;background:var(--mavi);color:#fff;font-weight:800;display:grid;place-items:center}
+.adim h3{margin:8px 0 6px}.adim p{color:var(--gri);font-size:15px}
+.logo-b{display:grid;grid-template-columns:1fr 1fr;gap:44px;align-items:center}
+.logo-b ul{list-style:none;display:grid;gap:12px;margin:20px 0 26px}
+.logo-b li{display:flex;gap:10px}.logo-b li:before{content:"✓";color:var(--mavi);font-weight:800}
+.mock{background:var(--acik);border-radius:22px;padding:30px;display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.mock div{background:#fff center/cover;border-radius:14px;aspect-ratio:3/4;position:relative}
+.mock div span{position:absolute;left:50%;top:30%;transform:translateX(-50%);background:var(--mavi2);color:#fff;font-weight:800;font-size:12px;padding:4px 8px;border-radius:6px;box-shadow:0 4px 10px #0003}
+.sektor{display:grid;grid-template-columns:repeat(6,1fr);gap:14px}
+.sektor div{background:var(--zemin);border-radius:14px;padding:22px 14px;text-align:center;font-weight:700;border:1px solid #e6eaf0}
+.sektor div em{display:block;font-style:normal;font-size:30px;margin-bottom:8px}
+.teklif{background:linear-gradient(115deg,var(--mavi2),var(--mavi));color:#fff}
+.teklif .kap{display:grid;grid-template-columns:.9fr 1.1fr;gap:44px;align-items:start}
+.teklif h2{font-size:34px;font-weight:800}.teklif p{color:#e2eefb;margin:12px 0}
+form{background:#fff;color:var(--koyu);border-radius:18px;padding:26px;display:grid;grid-template-columns:1fr 1fr;gap:14px;box-shadow:0 20px 50px #0003}
+form label{font-size:13.5px;font-weight:600;display:flex;flex-direction:column;gap:6px}
+form .tam{grid-column:1/-1}
+input,select,textarea{font:inherit;padding:11px 12px;border:1px solid #d5dce5;border-radius:10px;width:100%}
+.sepet-liste{grid-column:1/-1;background:var(--zemin);border-radius:12px;padding:12px;font-size:14px;min-height:48px}
+.sepet-liste div{display:flex;justify-content:space-between;align-items:center;padding:6px 0;border-bottom:1px dashed #d5dce5}
+.sepet-liste div:last-child{border:0}
+.sepet-liste input{width:80px;padding:6px}
+.tamam{grid-column:1/-1;display:none;background:#e9f9ef;color:#1d6b3a;border-radius:12px;padding:14px;font-weight:600}
+.pazar{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+.pazar span{border:1px solid #e6eaf0;border-radius:12px;padding:12px 22px;font-weight:800;color:var(--gri)}
+.iletisim{display:grid;grid-template-columns:1fr 1fr;gap:30px}
+.harita{border-radius:18px;overflow:hidden;min-height:320px;border:1px solid #e6eaf0}
+.harita iframe{width:100%;height:100%;min-height:320px;border:0}
+.bilgi{display:grid;gap:16px}.bilgi div{display:flex;gap:14px;align-items:flex-start}
+footer{background:var(--koyu);color:#aeb7c2;padding:44px 0 26px;font-size:14px}
+footer .kap{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:26px}
+footer h4{color:#fff;margin-bottom:10px}footer a{display:block;margin:4px 0}
+.alt-cizgi{text-align:center;border-top:1px solid #ffffff1a;margin-top:30px;padding-top:18px;font-size:13px}
+.wa-sabit{position:fixed;right:20px;bottom:20px;background:#25d366;color:#fff;width:60px;height:60px;border-radius:50%;display:grid;place-items:center;font-size:30px;box-shadow:0 10px 25px #0004;z-index:30}
+.sepet-sabit{position:fixed;left:20px;bottom:20px;background:var(--sari);color:#1d1d1d;border-radius:30px;padding:12px 18px;font-weight:800;box-shadow:0 10px 25px #0003;z-index:30;display:none}
+@media(max-width:900px){
+ nav,header .btn{display:none}.menu-ac{display:block}
+ nav.acik{display:flex;position:absolute;top:78px;left:0;right:0;background:#fff;flex-direction:column;padding:18px 22px;box-shadow:0 10px 20px #0002}
+ .hero .kap,.logo-b,.teklif .kap,.iletisim{grid-template-columns:1fr}
+ .hero h1{font-size:34px}.hero-gorsel{display:none}
+ .guven .kap{grid-template-columns:1fr 1fr}
+ .kat{grid-template-columns:repeat(2,1fr)}.urunler{grid-template-columns:repeat(2,1fr)}
+ .adimlar{grid-template-columns:1fr 1fr}.sektor{grid-template-columns:repeat(3,1fr)}
+ form{grid-template-columns:1fr}footer .kap{grid-template-columns:1fr 1fr}
+}
+</style>
+</head>
+<body>
+<div class="demo"><b>GFM Medya</b> · İş elbisesi firmaları için örnek web sitesi tasarımı — gerçek sipariş/teklif alınmaz, firma bilgileri temsilîdir.</div>
+<div class="ustbar"><div class="kap"><span>Yılların tecrübesiyle iş güvenliği sektöründe · Mağaza ve üretim</span><span>📞 0216 000 00 00 · ✉ info@firmaniz.com.tr</span></div></div>
+<header><div class="kap">
+ <a href="#"><span style="font-weight:800;font-size:24px;letter-spacing:-.5px;color:var(--mavi2)">FİRMA<span style="color:var(--sari);background:var(--koyu);padding:2px 8px;border-radius:6px;margin-left:4px">NIZ</span></span></a>
+ <nav id="nav"><a href="#urunler">Ürünler</a><a href="#nasil">Kurumsal Sipariş</a><a href="#logo">Logo Baskı & Nakış</a><a href="#sektor">Sektörler</a><a href="#iletisim">İletişim</a></nav>
+ <a class="btn sari" href="#teklif">Toplu Teklif Al</a>
+ <button class="menu-ac" onclick="document.getElementById('nav').classList.toggle('acik')" aria-label="Menü">☰</button>
+</div></header>
+
+<section class="hero" style="padding:0"><div class="kap">
+ <div>
+  <span class="etiket">🏭 Üreticiden toptan fiyat · Firmanıza özel</span>
+  <h1>Ekibiniz için <span>iş elbisesi ve iş güvenliği</span> ekipmanı tek yerden</h1>
+  <p>İkaz yeleğinden iş pantolonuna, önlükten iş ayakkabısına; logonuzu basıyor veya işliyoruz. Ürünleri seçin, adet ve bedenleri yazın, <b>24 saat içinde</b> fiyat teklifinizi gönderelim.</p>
+  <div class="btns"><a class="btn sari" href="#teklif">Ücretsiz Teklif Al</a><a class="btn cerceve" href="#urunler">Ürünleri İncele</a><a class="btn wa" href="#" onclick="document.getElementById('waNot').style.display='block';return false">WhatsApp</a></div>
+ </div>
+ <div class="hero-gorsel"><div style="background-image:url(img/reflektorlu-cepli-muhendis-ikaz-yelegi-sari.webp)"></div><div style="background-image:url(img/hakim-yaka-erkek-onluk-alpaka.webp)"></div></div>
+</div></section>
+
+<div class="guven"><div class="kap">
+ <div><span class="ikon">🛡️</span><span><b>Yılların tecrübesi</b>Sektörde güvenilir isim</span></div>
+ <div><span class="ikon">🧵</span><span><b>Logo baskı & nakış</b>Kurumsal kimliğinize uygun</span></div>
+ <div><span class="ikon">📦</span><span><b>Toptan & kurumsal</b>Adet arttıkça fiyat düşer</span></div>
+ <div><span class="ikon">📍</span><span><b>Mağazamız</b>Gelin, ürünleri görün</span></div>
+</div></div>
+
+<section><div class="kap">
+ <div class="baslik"><h2>Kategoriler</h2><p>İhtiyacınıza göre ürünleri inceleyin</p></div>
+ <div class="kat" id="kat"></div>
+</div></section>
+
+<section id="urunler" style="background:var(--zemin)"><div class="kap">
+ <div class="baslik"><h2>Ürünlerimiz</h2><p>Beğendiğiniz ürünleri teklif listenize ekleyin — fiyatı adedinize göre hesaplayıp gönderelim</p></div>
+ <div class="filtre" id="filtre"></div>
+ <div class="urunler" id="liste"></div>
+</div></section>
+
+<section id="nasil" class="nasil"><div class="kap">
+ <div class="baslik"><h2>Kurumsal sipariş nasıl işler?</h2><p>Şantiye, fabrika, restoran, hastane… ekibinizin tamamını tek seferde giydiriyoruz</p></div>
+ <div class="adimlar">
+  <div class="adim"><h3>Ürünleri seçin</h3><p>Teklif listenize ürünleri ekleyin ya da bize ihtiyacınızı yazın.</p></div>
+  <div class="adim"><h3>Adet & beden</h3><p>Beden dağılımını bilmiyorsanız sorun değil; tablo gönderiyoruz.</p></div>
+  <div class="adim"><h3>Logo & numune</h3><p>Logonuzu gönderin, baskı/nakış örneğini onayınıza sunalım.</p></div>
+  <div class="adim"><h3>Üretim & teslim</h3><p>Onaydan sonra üretip adresinize teslim ediyoruz.</p></div>
+ </div>
+</div></section>
+
+<section id="logo"><div class="kap logo-b">
+ <div>
+  <div class="baslik" style="text-align:left;margin:0"><h2>Logonuzu işleyelim</h2><p>Kurumsal görünüm, ekip aidiyeti ve iş güvenliği bir arada</p></div>
+  <ul><li>Nakış ve baskı seçenekleri</li><li>Ön göğüs, sırt ve kol uygulamaları</li><li>Onay için dijital/fiziksel numune</li><li>Tekrar siparişlerde aynı kalite ve renk</li></ul>
+  <a class="btn mavi" href="#teklif">Logolu teklif iste</a>
+ </div>
+ <div class="mock"><div style="background-image:url(img/fileli-reflektorlu-cepli-muhendis-ikaz-yelegi-turuncu.webp)"><span>FİRMANIZ</span></div><div style="background-image:url(img/polo-yaka-sweatshrit-is-kiyafeti.png)"><span>FİRMANIZ</span></div></div>
+</div></section>
+
+<section id="sektor" style="background:var(--zemin)"><div class="kap">
+ <div class="baslik"><h2>Hangi sektöre hizmet veriyoruz?</h2></div>
+ <div class="sektor"><div><em>🏗️</em>İnşaat & Şantiye</div><div><em>🏭</em>Fabrika & Üretim</div><div><em>🍳</em>Restoran & Mutfak</div><div><em>🏥</em>Sağlık & Laboratuvar</div><div><em>🚚</em>Lojistik & Depo</div><div><em>🧹</em>Temizlik & Hizmet</div></div>
+</div></section>
+
+<section id="teklif" class="teklif"><div class="kap">
+ <div>
+  <h2>24 saatte fiyat teklifi</h2>
+  <p>Formu doldurun; ürün, adet, beden ve logo bilgilerine göre size özel fiyatı e-posta veya WhatsApp ile iletelim.</p>
+  <p>📞 0216 000 00 00<br>📍 Firma adresiniz burada yer alır</p>
+ </div>
+ <form onsubmit="event.preventDefault();document.getElementById('tamam').style.display='block'">
+  <div class="sepet-liste tam" id="teklifListe"><span style="color:var(--gri)">Teklif listeniz boş — ürünlerdeki “Teklife Ekle” butonunu kullanın veya aşağıya yazın.</span></div>
+  <label>Firma adı<input required placeholder="Örn. ABC İnşaat"></label>
+  <label>Yetkili adı soyadı<input required></label>
+  <label>Telefon<input required placeholder="05xx xxx xx xx"></label>
+  <label>E-posta<input type="email"></label>
+  <label>Logo uygulaması<select><option>İstemiyorum</option><option>Nakış</option><option>Baskı</option><option>Karar vermedim</option></select></label>
+  <label>Teslim zamanı<select><option>Acil (1 hafta)</option><option>2–3 hafta</option><option>Esnek</option></select></label>
+  <label class="tam">Notunuz (beden dağılımı, renk, özel istek)<textarea rows="3"></textarea></label>
+  <label class="tam" style="flex-direction:row;font-weight:500;align-items:flex-start;gap:8px"><input type="checkbox" required style="width:auto;margin-top:4px"> KVKK aydınlatma metnini okudum, teklif için iletişime geçilmesini kabul ediyorum.</label>
+  <button class="btn sari tam" style="justify-content:center">Teklif İste</button>
+  <div class="tamam" id="tamam">✓ Örnek: Talebiniz alındı. Gerçek sitede bu form firmaya e-posta + WhatsApp bildirimi olarak düşer.</div>
+ </form>
+</div></section>
+
+<section><div class="kap">
+ <div class="baslik"><h2>Pazaryerlerinde de biz varız</h2><p>Tekli alımlar için mağazalarımız</p></div>
+ <div class="pazar"><span>Trendyol</span><span>Hepsiburada</span><span>N11</span><span>Pazarama</span></div>
+</div></section>
+
+<section id="iletisim" style="background:var(--zemin)"><div class="kap iletisim">
+ <div class="bilgi">
+  <div class="baslik" style="text-align:left;margin:0"><h2>Mağazamıza bekleriz</h2><p>Ürünleri yerinde görün, bedenleri deneyin</p></div>
+  <div><span class="ikon">📍</span><span><b>Adres</b><br>Firma adresiniz · Haritada konumunuz</span></div>
+  <div><span class="ikon">📞</span><span><b>Telefon</b><br>0216 000 00 00</span></div>
+  <div><span class="ikon">✉</span><span><b>E-posta</b><br>info@firmaniz.com.tr</span></div>
+  <div><span class="ikon">🕘</span><span><b>Çalışma saatleri</b><br>Pazartesi–Cumartesi 09:00–18:30</span></div>
+ </div>
+ <div class="harita" style="display:grid;place-items:center;background:var(--acik);color:var(--mavi2);font-weight:700;text-align:center;padding:20px">🗺️<br>Google Haritalar konumunuz burada gösterilir</div>
+</div></section>
+
+<footer><div class="kap">
+ <div><span style="font-weight:800;font-size:24px;letter-spacing:-.5px;color:var(--mavi2)">FİRMA<span style="color:var(--sari);background:var(--koyu);padding:2px 8px;border-radius:6px;margin-left:4px">NIZ</span></span><p style="margin-top:12px">Firmanızın unvanı<br>Örnek tasarım: GFM Medya</p></div>
+ <div><h4>Ürünler</h4><a href="#urunler">İkaz Yelekleri</a><a href="#urunler">İş Pantolonları</a><a href="#urunler">Önlükler</a><a href="#urunler">İş Ekipmanları</a></div>
+ <div><h4>Kurumsal</h4><a href="#nasil">Kurumsal Sipariş</a><a href="#logo">Logo Baskı & Nakış</a><a href="#iletisim">Hakkımızda</a><a href="#iletisim">İletişim</a></div>
+ <div><h4>Yasal</h4><a>KVKK Aydınlatma Metni</a><a>Gizlilik Politikası</a><a>Mesafeli Satış Sözleşmesi</a><a>İptal & İade</a></div>
+</div><div class="alt-cizgi">Örnek tasarım · GFM Medya · gfmmedya.com</div></footer>
+
+<div id="waNot" style="display:none;position:fixed;right:20px;bottom:92px;background:#fff;border-radius:12px;padding:12px 16px;box-shadow:0 10px 25px #0003;z-index:31;font-weight:600">Örnek: burada firmanın WhatsApp sohbeti açılır.</div><a class="wa-sabit" href="#" onclick="document.getElementById('waNot').style.display='block';return false" aria-label="WhatsApp">💬</a>
+<a class="sepet-sabit" id="sepetSabit" href="#teklif">Teklif listesi (<span id="adet">0</span>)</a>
+
+<script>
+const U=[
+{a:'Reflektörlü Cepli Mühendis İkaz Yeleği Sarı',k:'İkaz Yelekleri',i:'img/reflektorlu-cepli-muhendis-ikaz-yelegi-sari.webp',r:'Çok satan'},
+{a:'Fileli Reflektörlü Cepli Mühendis İkaz Yeleği Turuncu',k:'İkaz Yelekleri',i:'img/fileli-reflektorlu-cepli-muhendis-ikaz-yelegi-turuncu.webp'},
+{a:'Fileli Reflektörlü Cepli Mühendis İkaz Yeleği Sarı',k:'İkaz Yelekleri',i:'img/fileli-reflektorlu-cepli-muhendis-ikaz-yelegi-sari.webp'},
+{a:'Reflektörlü İşçi Tipi İkaz Yeleği',k:'İkaz Yelekleri',i:'img/reflektorlu-isci-tipi-ikaz-yelegi.webp'},
+{a:'Reflektörlü Cepli Mühendis İkaz Yeleği',k:'İkaz Yelekleri',i:'img/reflektorlu-cepli-muhendis-ikaz-yelegi.webp'},
+{a:'Mikro Yelek Polarlı',k:'İkaz Yelekleri',i:'img/mikro-yelek-polarli.webp',r:'Kışlık'},
+{a:'Aksesuarlı Çok Cepli Pantolon',k:'İş Pantolonları',i:'img/aksesuarli-cok-cepli-pantolon.webp',r:'Çok satan'},
+{a:'Tek İş Pantolon Kışlık',k:'İş Pantolonları',i:'img/tek-is-pantolon-kislik.webp'},
+{a:'Tek İş Pantolon Yazlık',k:'İş Pantolonları',i:'img/tek-is-pantolon-yazlik.webp'},
+{a:'Tek İş Pantolon Gabardin Kumaş',k:'İş Pantolonları',i:'img/tek-is-pantolon-gabardin-kumas.webp'},
+{a:'Haki Gemici Pantolonu',k:'İş Pantolonları',i:'img/haki-gemici-pantolonu.webp'},
+{a:'Aşçı Pantolonu',k:'İş Pantolonları',i:'img/asci-pantolonu.webp'},
+{a:'Aşçı Pantolonu Pötikare',k:'İş Pantolonları',i:'img/asci-pantolonu-potikare.webp'},
+{a:'Hakim Yaka Erkek Önlük Alpaka',k:'Önlükler',i:'img/hakim-yaka-erkek-onluk-alpaka.webp'},
+{a:'Klasik Yaka Erkek Önlük Alpaka',k:'Önlükler',i:'img/klasik-yaka-erkek-onluk-alpaka.webp'},
+{a:'Hakim Yaka Kadın Önlük Alpaka',k:'Önlükler',i:'img/hakim-yaka-kadin-onluk-alpaka.webp'},
+{a:'Klasik Yaka Kadın Önlük Alpaka',k:'Önlükler',i:'img/klasik-yaka-kadin-onluk-alpaka.webp'},
+{a:'Kulplu Kadın Önlük Alpaka',k:'Önlükler',i:'img/kulplu-kadin-onluk-alpaka.webp'},
+{a:'Kadın Hakim Yaka Beyaz Önlük',k:'Önlükler',i:'img/kadin-hakim-yaka-beyaz-onluk.webp'},
+{a:'Kadın Klasik Yaka Beyaz Önlük',k:'Önlükler',i:'img/kadin-klasik-yaka-beyaz-onluk.webp'},
+{a:'Polo Yaka Sweatshirt İş Kıyafeti',k:'Üst Giyim',i:'img/polo-yaka-sweatshrit-is-kiyafeti.png'},
+{a:'Bisiklet Yaka Sweatshirt',k:'Üst Giyim',i:'img/bisiklet-yaka-sweatshirt.png'},
+{a:'Yağmurluk',k:'Üst Giyim',i:'img/yagmurluk.jpg',r:'%100 su geçirmez'},
+{a:'Yılmaz İş Ayakkabısı',k:'Ayakkabı & Ekipman',i:'img/yilmaz-is-ayakkabisi.jpg'},
+{a:'Essafe Gürültü Önleyici Kulaklık',k:'Ayakkabı & Ekipman',i:'img/essafe-gurultu-onleyici-kulaklik.jpg'},
+{a:'Baymax S-900 Şeffaf Koruyucu Gözlük',k:'Ayakkabı & Ekipman',i:'img/baymax-s-900-seffaf-koruyucu-gozluk.jpg'},
+{a:'Yüz Koruyucu Siperlik',k:'Ayakkabı & Ekipman',i:'img/yuz-koruyucu-siperlik.jpg'}
+];
+const KAT=[...new Set(U.map(u=>u.k))];
+const sec={};let filtre='Tümü';
+document.getElementById('kat').innerHTML=KAT.map(k=>{const u=U.find(x=>x.k===k);return `<a onclick="filt('${k}');location.hash='urunler'"><div class="g" style="background-image:url(${u.i})"></div><div class="t">${k}<small>${U.filter(x=>x.k===k).length} ürün</small></div></a>`}).join('');
+function filt(k){filtre=k;ciz()}
+function ciz(){
+ document.getElementById('filtre').innerHTML=['Tümü',...KAT].map(k=>`<button class="${k===filtre?'aktif':''}" onclick="filt('${k}')">${k}</button>`).join('');
+ document.getElementById('liste').innerHTML=U.map((u,n)=>({u,n})).filter(x=>filtre==='Tümü'||x.u.k===filtre).map(({u,n})=>`<div class="urun"><div class="g" style="background-image:url(${u.i})">${u.r?`<span class="rozet">${u.r}</span>`:''}</div><div class="i"><span class="k">${u.k}</span><h3>${u.a}</h3><span class="f">Toptan fiyat için teklif alın · Logo uygulanabilir</span><div class="alt"><button class="btn ${sec[n]?'mavi':'sari'}" onclick="ekle(${n})">${sec[n]?'✓ Listede':'Teklife Ekle'}</button></div></div></div>`).join('');
+}
+function ekle(n){ if(sec[n]) delete sec[n]; else sec[n]=10; ciz(); liste(); }
+function liste(){
+ const ks=Object.keys(sec); document.getElementById('adet').textContent=ks.length; document.getElementById('sepetSabit').style.display=ks.length?'block':'none';
+ document.getElementById('teklifListe').innerHTML=ks.length?ks.map(n=>`<div><span>${U[n].a}</span><span>Adet <input type="number" min="1" value="${sec[n]}" onchange="sec[${n}]=this.value"></span></div>`).join(''):'<span style="color:var(--gri)">Teklif listeniz boş — ürünlerdeki “Teklife Ekle” butonunu kullanın veya aşağıya yazın.</span>';
+}
+ciz();
+</script>
+</body>
+</html>
